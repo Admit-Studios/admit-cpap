@@ -1,0 +1,1168 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admit — Breathe Better, Sleep Deeper | CPAP Solutions Thailand</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+          },
+          colors: {
+            admit: {
+              bg: '#F7F8F7',
+              surface: '#FFFFFF',
+              ink: '#111827',
+              muted: '#4B5563',
+              blue: '#0284C7',
+              blueLight: '#E0F2FE',
+              green: '#10B981',
+              greenLight: '#D1FAE5',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Custom Motion Design & Scrollytelling Transitions (Inspired by Sofi / Trend 6) */
+    body {
+      background-color: #F7F8F7;
+      color: #111827;
+      overflow-x: hidden;
+    }
+
+    /* Smooth Reveal Animations */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Device Floating & Breathing Motion */
+    @keyframes gentleFloat {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-10px) rotate(0.6deg); }
+    }
+    .device-float {
+      animation: gentleFloat 6s ease-in-out infinite;
+    }
+
+    /* Breathing Pulse Ring */
+    @keyframes breathWave {
+      0% { transform: scale(0.92); opacity: 0.55; }
+      50% { transform: scale(1.08); opacity: 0.18; }
+      100% { transform: scale(0.92); opacity: 0.55; }
+    }
+    .breath-ring {
+      animation: breathWave 5s ease-in-out infinite;
+    }
+
+    /* Pill Magnetic Hover Ripple */
+    .btn-pill {
+      transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s ease, background-color 0.3s ease;
+    }
+    .btn-pill:hover {
+      transform: translateY(-2px) scale(1.02);
+      box-shadow: 0 12px 24px -8px rgba(17, 24, 39, 0.22);
+    }
+    .btn-pill:active {
+      transform: scale(0.98);
+    }
+
+    /* Model Switcher Card Transitions */
+    .model-card {
+      transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .model-card.active {
+      background-color: #111827;
+      color: #FFFFFF;
+      transform: translateY(-4px);
+      box-shadow: 0 20px 35px -12px rgba(17, 24, 39, 0.25);
+    }
+    .model-card.active .card-sub {
+      color: #D1D5DB;
+    }
+    .model-card.active .card-badge {
+      background-color: rgba(16, 185, 129, 0.2);
+      color: #6EE7B7;
+      border-color: rgba(16, 185, 129, 0.35);
+    }
+
+    /* Content Fade on Model Switch */
+    .content-fade {
+      transition: opacity 0.35s ease, transform 0.35s ease;
+    }
+    .content-fade.switching {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-sky-200 selection:text-slate-900">
+
+  <!-- Sticky Minimalist Navbar (Sofi-inspired top bar + smooth scroll links) -->
+  <header class="fixed top-0 left-0 right-0 z-50 bg-[#F7F8F7]/85 backdrop-blur-md border-b border-slate-200/70 transition-all">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 h-16 sm:h-20 flex items-center justify-between">
+      
+      <!-- Memorable Brand Logo: Admit -->
+      <a href="#top" class="flex items-center gap-3 group focus:outline-none" aria-label="Admit Home">
+        <!-- Custom SVG Emblem: Stylized 'A' formed by dual airway flow curves + medical wellness dot -->
+        <div class="w-10 h-10 rounded-2xl bg-slate-900 flex items-center justify-center shadow-sm group-hover:bg-sky-600 transition-colors duration-300">
+          <svg class="w-6 h-6 text-white" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <!-- Left & Right Airway Curves forming 'A' -->
+            <path d="M8 25C8 15 12 7 16 7C20 7 24 15 24 25" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/>
+            <!-- Steady Airflow Crossbar Wave -->
+            <path d="M10.5 18.5C13 17 15 20 17.5 18.5C19.2 17.5 20.5 18 21.5 18.5" stroke="#34D399" stroke-width="2.4" stroke-linecap="round"/>
+            <!-- Breath Vitality Node -->
+            <circle cx="16" cy="12.5" r="1.8" fill="#38BDF8"/>
+          </svg>
+        </div>
+        <div class="flex flex-col">
+          <span class="text-xl sm:text-2xl font-bold tracking-tight text-slate-900 leading-none">admit<span class="text-emerald-500">.</span></span>
+          <span class="text-[10px] font-medium tracking-widest uppercase text-slate-500 mt-0.5">Sleep &amp; Airway Care</span>
+        </div>
+      </a>
+
+      <!-- Desktop Navigation Links (7 Required Sections) -->
+      <nav class="hidden lg:flex items-center gap-7 text-sm font-medium text-slate-600">
+        <a href="#image-section" class="hover:text-slate-900 transition-colors">Image</a>
+        <a href="#details-section" class="hover:text-slate-900 transition-colors">Details</a>
+        <a href="#pros-section" class="hover:text-slate-900 transition-colors">Pros</a>
+        <a href="#cons-section" class="hover:text-slate-900 transition-colors">Cons</a>
+        <a href="#review-section" class="hover:text-slate-900 transition-colors">Review</a>
+        <a href="#buy-section" class="hover:text-slate-900 transition-colors">How to buy</a>
+        <a href="#contact-section" class="hover:text-slate-900 transition-colors">Contact</a>
+      </nav>
+
+      <!-- Right Action Pill & Mobile Menu Toggle -->
+      <div class="flex items-center gap-3">
+        <a href="#buy-section" class="hidden sm:inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-slate-900 text-white text-xs sm:text-sm font-medium btn-pill">
+          <span>Compare &amp; Buy</span>
+          <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+        </a>
+        <button id="mobile-menu-btn" class="lg:hidden p-2.5 rounded-xl bg-white border border-slate-200 text-slate-800 hover:bg-slate-100" aria-label="Toggle Menu">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-menu" class="hidden lg:hidden bg-white border-b border-slate-200 px-6 py-4 space-y-3">
+      <div class="grid grid-cols-2 gap-2 text-sm font-medium text-slate-700">
+        <a href="#image-section" class="py-2 px-3 rounded-lg hover:bg-slate-50 mobile-link">1. Image</a>
+        <a href="#details-section" class="py-2 px-3 rounded-lg hover:bg-slate-50 mobile-link">2. Details</a>
+        <a href="#pros-section" class="py-2 px-3 rounded-lg hover:bg-slate-50 mobile-link">3. Pros</a>
+        <a href="#cons-section" class="py-2 px-3 rounded-lg hover:bg-slate-50 mobile-link">4. Cons</a>
+        <a href="#review-section" class="py-2 px-3 rounded-lg hover:bg-slate-50 mobile-link">5. Review</a>
+        <a href="#buy-section" class="py-2 px-3 rounded-lg hover:bg-slate-50 mobile-link">6. How to buy</a>
+        <a href="#contact-section" class="py-2 px-3 rounded-lg hover:bg-slate-50 mobile-link col-span-2">7. Contact</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main id="top" class="pt-20 sm:pt-24">
+
+    <!-- HERO SECTION: Sofi-inspired Editorial Typography + Interactive CPAP Showcase -->
+    <section class="relative min-h-[88vh] flex flex-col justify-between max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 pt-6 pb-10">
+      
+      <!-- Top Subtle Medical Context Pill -->
+      <div class="flex flex-wrap items-center justify-between gap-4 reveal">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-slate-200/80 shadow-xs text-xs font-medium text-slate-600">
+          <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+          <span>Obstructive Sleep Apnea (OSA) Device Guide • Thailand</span>
+        </div>
+        <span class="text-xs text-slate-400 font-medium">Class Project Demo • Verify Specs With Your Doctor</span>
+      </div>
+
+      <!-- Center Split Hero (Inspired by de1.jpg layout) -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-6 items-center my-auto py-8">
+        
+        <!-- Left Giant Editorial Display Typography -->
+        <div class="lg:col-span-6 space-y-6 reveal">
+          <h1 class="text-6xl sm:text-7xl xl:text-[5.5rem] font-bold tracking-tight text-slate-900 leading-[0.95]">
+            breathe<br />
+            <span class="text-transparent bg-clip-text bg-gradient-to-r from-slate-900 via-sky-700 to-emerald-600">deeper.</span>
+          </h1>
+          <p class="text-sm sm:text-base text-slate-600 max-w-md leading-relaxed">
+            Steady, gentle airflow designed to keep your airway open during sleep as prescribed by your physician. Compare three trusted CPAP models side by side—honestly and transparently.
+          </p>
+
+          <!-- Primary Pill CTA (Matches "shop sofi" pill button in de1.jpg) -->
+          <div class="flex flex-wrap items-center gap-4 pt-2">
+            <a href="#model-selector" class="px-7 py-3.5 rounded-full bg-slate-900 text-white text-sm font-medium btn-pill inline-flex items-center gap-2.5">
+              <span>explore 3 models</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+              </svg>
+            </a>
+            <a href="#contact-section" class="px-6 py-3.5 rounded-full bg-white border border-slate-200 text-slate-800 text-sm font-medium hover:bg-slate-50 transition-colors">
+              ask a specialist
+            </a>
+          </div>
+        </div>
+
+        <!-- Right Dynamic Floating Device Visual (Clean Custom Vector Art, Zero Copyright Issues) -->
+        <div class="lg:col-span-6 flex items-center justify-center relative reveal">
+          <!-- Ambient Soft Medical Glow -->
+          <div class="absolute w-72 h-72 sm:w-96 sm:h-96 rounded-full bg-gradient-to-tr from-sky-200/60 via-emerald-100/60 to-white blur-2xl breath-ring"></div>
+          
+          <!-- Stylized Sculptural CPAP Showcase Card -->
+          <div class="relative w-full max-w-md bg-white/80 backdrop-blur-md border border-white rounded-[2.5rem] p-8 shadow-xl shadow-slate-200/60 device-float">
+            <div class="flex items-center justify-between text-xs text-slate-400 mb-4">
+              <span class="font-semibold text-slate-700 uppercase tracking-wider" id="hero-badge">Featured Lineup</span>
+              <span>Auto-CPAP / APAP</span>
+            </div>
+            
+            <!-- Dynamic Hero Illustration SVG -->
+            <div id="hero-illustration" class="h-56 sm:h-64 flex items-center justify-center rounded-2xl overflow-hidden bg-slate-50/70 p-2">
+              <!-- Populated by JS based on active model -->
+            </div>
+
+            <div class="mt-4 pt-4 border-t border-slate-100 flex items-center justify-between">
+              <div>
+                <p class="text-xs text-slate-400">Currently Viewing</p>
+                <p class="text-base font-bold text-slate-900" id="hero-model-name">AirSense 11 AutoSet APAC TRI C</p>
+              </div>
+              <span class="px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 text-xs font-semibold" id="hero-price-pill">
+                57,900 THB
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom Micro-Footer Bar (Directly inspired by de1.jpg bottom bar with live scroll %) -->
+      <div class="pt-6 border-t border-slate-200/80 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-[11px] sm:text-xs text-slate-500 font-medium">
+        <div class="flex flex-wrap items-center gap-2 sm:gap-3">
+          <span>clinical transparency</span>
+          <span>•</span>
+          <span>verified specifications</span>
+          <span>•</span>
+          <span>doctor-first guidance</span>
+        </div>
+        <div class="flex items-center gap-4 w-full sm:w-auto justify-between sm:justify-end">
+          <span class="text-slate-400">powered by admit™</span>
+          <div class="flex items-center gap-3">
+            <span>scroll down</span>
+            <div class="w-24 h-[2px] bg-slate-200 rounded-full overflow-hidden">
+              <div id="scroll-progress-bar" class="h-full bg-slate-900 w-0 transition-all duration-150"></div>
+            </div>
+            <span id="scroll-percent" class="tabular-nums w-8 text-right font-semibold text-slate-800">0%</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- INTERACTIVE 3-OPTION MODEL SWITCHER -->
+    <section id="model-selector" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 py-10">
+      <div class="bg-white rounded-[2rem] p-6 sm:p-8 border border-slate-200/80 shadow-sm reveal">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
+          <div>
+            <span class="text-xs font-semibold uppercase tracking-widest text-sky-600">Step 1 • Choose a Tier</span>
+            <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 mt-1">Select a CPAP Machine to Inspect</h2>
+          </div>
+          <p class="text-xs sm:text-sm text-slate-500 max-w-md">
+            Switching models dynamically updates all 7 sections below—Image, Details, Pros, Cons, Review, How to Buy, and Contact.
+          </p>
+        </div>
+
+        <!-- 3 Switcher Cards -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4" role="tablist" aria-label="CPAP Model Options">
+          <!-- Option 1: AirSense 11 AutoSet APAC TRI C -->
+          <button onclick="selectModel('airsense11')" id="tab-airsense11" role="tab" aria-selected="true"
+            class="model-card active text-left p-5 sm:p-6 rounded-2xl border border-slate-900 focus:outline-none">
+            <div class="flex items-center justify-between mb-3">
+              <span class="card-badge px-3 py-1 rounded-full text-xs font-semibold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
+                Latest Generation • Touchscreen
+              </span>
+              <span class="text-xs font-semibold opacity-85">57,900 THB</span>
+            </div>
+            <h3 class="text-lg sm:text-xl font-bold">AirSense 11 AutoSet APAC TRI C</h3>
+            <p class="card-sub text-xs sm:text-sm text-slate-300 mt-1">Two-tone black &amp; white touchscreen AutoSet with myAir app &amp; integrated HumidAir chamber.</p>
+          </button>
+
+          <!-- Option 2: AirSense 10 AutoSet APAC TRI C -->
+          <button onclick="selectModel('airsense10')" id="tab-airsense10" role="tab" aria-selected="false"
+            class="model-card text-left p-5 sm:p-6 rounded-2xl border border-slate-200 bg-[#F7F8F7] hover:border-slate-300 focus:outline-none">
+            <div class="flex items-center justify-between mb-3">
+              <span class="card-badge px-3 py-1 rounded-full text-xs font-semibold bg-sky-100 text-sky-800 border border-sky-200">
+                Proven Classic • Dial Control
+              </span>
+              <span class="text-xs font-semibold opacity-85">42,900 THB</span>
+            </div>
+            <h3 class="text-lg sm:text-xl font-bold">AirSense 10 AutoSet APAC TRI C</h3>
+            <p class="card-sub text-xs sm:text-sm text-slate-500 mt-1">Classic charcoal black chassis with tactile rotary dial, colour LCD &amp; HumidAir tank.</p>
+          </button>
+
+          <!-- Option 3: AirSense 10 AutoSet for Her APAC TRI C -->
+          <button onclick="selectModel('airsense10fh')" id="tab-airsense10fh" role="tab" aria-selected="false"
+            class="model-card text-left p-5 sm:p-6 rounded-2xl border border-slate-200 bg-[#F7F8F7] hover:border-slate-300 focus:outline-none">
+            <div class="flex items-center justify-between mb-3">
+              <span class="card-badge px-3 py-1 rounded-full text-xs font-semibold bg-rose-100 text-rose-800 border border-rose-200">
+                For Her Algorithm • Botanical Edition
+              </span>
+              <span class="text-xs font-semibold opacity-85">46,900 THB</span>
+            </div>
+            <h3 class="text-lg sm:text-xl font-bold">AirSense 10 AutoSet for Her APAC TRI C</h3>
+            <p class="card-sub text-xs sm:text-sm text-slate-500 mt-1">Pearl-white botanical edition featuring the specialized AutoSet for Her therapy algorithm.</p>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- DYNAMIC 7-SECTION CONTAINER -->
+    <div id="dynamic-sections" class="content-fade space-y-12 sm:space-y-20 pb-20">
+
+      <!-- SECTION 1: PRODUCT IMAGE & VISUAL ARCHITECTURE -->
+      <section id="image-section" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 pt-8 scroll-mt-24">
+        <div class="bg-white rounded-[2.5rem] p-6 sm:p-10 lg:p-12 border border-slate-200/80 shadow-sm">
+          <div class="flex flex-wrap items-center justify-between gap-4 pb-6 border-b border-slate-100">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-widest text-sky-600">01 / Product Image</span>
+              <h2 id="sec1-title" class="text-2xl sm:text-4xl font-bold text-slate-900 mt-1">AirSense 11 AutoSet APAC TRI C</h2>
+            </div>
+            <span id="sec1-category" class="px-4 py-1.5 rounded-full bg-slate-100 text-slate-700 text-xs font-semibold">
+              Latest Generation • Touchscreen
+            </span>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center mt-8">
+            <!-- Product Photo + Schematic Visual (with resilient fallback) -->
+            <div class="lg:col-span-7 bg-gradient-to-br from-[#F7F8F7] via-sky-50/40 to-emerald-50/40 rounded-3xl p-6 sm:p-10 flex flex-col items-center justify-center border border-slate-100 relative overflow-hidden">
+              <div id="sec1-svg-container" class="w-full max-w-lg h-64 sm:h-80 flex items-center justify-center rounded-2xl overflow-hidden bg-white shadow-xs border border-slate-200/60 transition-transform duration-500 hover:scale-[1.02]">
+                <!-- Injected Product Photo / SVG -->
+              </div>
+              <p id="sec1-image-caption" class="text-[11px] text-slate-400 mt-4 text-center">
+                *Representative CPAP device photography (Wikimedia Commons CC0 / CC-BY-SA) with clean technical schematic fallback.
+              </p>
+            </div>
+
+            <!-- Visual Highlights & Form Factor Callouts -->
+            <div class="lg:col-span-5 space-y-5">
+              <h3 class="text-lg font-bold text-slate-900">Design &amp; Ergonomics Overview</h3>
+              <p id="sec1-summary" class="text-sm sm:text-base text-slate-600 leading-relaxed">
+                Designed for modern bedrooms, the AirSense 11 pairs a sleek, low-profile chassis with a responsive front touchscreen and integrated heated humidifier tub.
+              </p>
+              <div id="sec1-callouts" class="space-y-3 pt-2">
+                <!-- Populated dynamically -->
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 2: DETAILS & VERIFIED SPECIFICATIONS -->
+      <section id="details-section" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 scroll-mt-24">
+        <div class="bg-white rounded-[2.5rem] p-6 sm:p-10 lg:p-12 border border-slate-200/80 shadow-sm">
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-6 border-b border-slate-100">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-widest text-emerald-600">02 / Details &amp; Specs</span>
+              <h2 class="text-2xl sm:text-4xl font-bold text-slate-900 mt-1">Technical Specifications</h2>
+            </div>
+            <p class="text-xs text-slate-500">
+              Data sourced from structured JSON specs • Unverified figures marked <code class="bg-amber-50 text-amber-800 px-1.5 py-0.5 rounded">TODO: verify</code>
+            </p>
+          </div>
+
+          <!-- Specs Grid -->
+          <div id="sec2-specs-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 mt-8">
+            <!-- Populated dynamically from JSON data object -->
+          </div>
+
+          <!-- Clinical Context Box (From Section 2 of Market Research) -->
+          <div class="mt-8 p-5 sm:p-6 rounded-2xl bg-sky-50/70 border border-sky-100 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+            <div class="space-y-1">
+              <h4 class="text-sm font-bold text-slate-900">Why Obstructive Sleep Apnea (OSA) Support Matters</h4>
+              <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                OSA occurs when the upper airway repeatedly narrows or closes during sleep. A CPAP machine delivers steady air pressure—set by your physician—to help keep the airway open. A 2011 study at a rural central Thai university hospital (Neruntarat &amp; Chantapant) observed OSA (AHI ≥ 5) in ~11.4% of its sample.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTIONS 3 & 4: PROS & CONS (Side-by-Side Honest Assessment) -->
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 grid grid-cols-1 lg:grid-cols-2 gap-8">
+        
+        <!-- SECTION 3: PROS -->
+        <section id="pros-section" class="bg-white rounded-[2.5rem] p-6 sm:p-10 border border-slate-200/80 shadow-sm scroll-mt-24">
+          <span class="text-xs font-bold uppercase tracking-widest text-emerald-600">03 / Pros</span>
+          <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 mt-1 mb-6">Key Strengths</h2>
+          <ul id="sec3-pros-list" class="space-y-4">
+            <!-- Populated dynamically -->
+          </ul>
+        </section>
+
+        <!-- SECTION 4: CONS -->
+        <section id="cons-section" class="bg-white rounded-[2.5rem] p-6 sm:p-10 border border-slate-200/80 shadow-sm scroll-mt-24">
+          <span class="text-xs font-bold uppercase tracking-widest text-amber-600">04 / Cons</span>
+          <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 mt-1 mb-6">Trade-offs &amp; Limitations</h2>
+          <ul id="sec4-cons-list" class="space-y-4">
+            <!-- Populated dynamically -->
+          </ul>
+        </section>
+
+      </div>
+
+      <!-- SECTION 5: EDITORIAL REVIEW (Strictly adhering to Rule 3 & Section 5: No fake quotes/stars) -->
+      <section id="review-section" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 scroll-mt-24">
+        <div class="bg-slate-900 text-white rounded-[2.5rem] p-6 sm:p-10 lg:p-12 shadow-lg">
+          <div class="flex flex-wrap items-center justify-between gap-4 pb-6 border-b border-slate-800">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-widest text-emerald-400">05 / Editorial Review</span>
+              <h2 class="text-2xl sm:text-4xl font-bold mt-1">Admit Clinical &amp; Buyer Assessment</h2>
+            </div>
+            <span class="px-3.5 py-1.5 rounded-full bg-slate-800 text-slate-300 text-xs font-medium border border-slate-700">
+              Honest Editorial Note • Zero Fabricated Ratings
+            </span>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 mt-8 items-start">
+            <div class="lg:col-span-8 space-y-4">
+              <h3 id="sec5-headline" class="text-xl sm:text-2xl font-semibold text-white">
+                <!-- Dynamic headline -->
+              </h3>
+              <p id="sec5-body" class="text-sm sm:text-base text-slate-300 leading-relaxed">
+                <!-- Dynamic editorial review -->
+              </p>
+              <div id="sec5-sources" class="pt-3 text-xs text-slate-400">
+                <!-- Source citations -->
+              </div>
+            </div>
+
+            <div class="lg:col-span-4 bg-slate-800/80 rounded-3xl p-6 border border-slate-700/80 space-y-3">
+              <p class="text-xs font-bold uppercase tracking-wider text-sky-400">Best Suited For</p>
+              <p id="sec5-persona" class="text-sm text-slate-200 leading-relaxed">
+                <!-- Dynamic persona -->
+              </p>
+              <div class="pt-3 border-t border-slate-700/80 text-[11px] text-slate-400">
+                Note: Per Admit's editorial integrity policy, we never display unverified star scores or invented customer testimonials.
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 6: HOW TO BUY (With mandatory doctor reminder & dated dealer price rule) -->
+      <section id="buy-section" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 scroll-mt-24">
+        <div class="bg-white rounded-[2.5rem] p-6 sm:p-10 lg:p-12 border border-slate-200/80 shadow-sm">
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-6 border-b border-slate-100">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-widest text-sky-600">06 / How to Buy</span>
+              <h2 class="text-2xl sm:text-4xl font-bold text-slate-900 mt-1">Pricing &amp; Purchasing Path in Thailand</h2>
+            </div>
+            <div class="text-right">
+              <span class="text-xs text-slate-400 block">Listed Dealer Price (12 Dec 2026)</span>
+              <span id="sec6-price" class="text-2xl sm:text-3xl font-bold text-slate-900">57,900 THB</span>
+            </div>
+          </div>
+
+          <!-- Mandatory Safety Notice Near Buy Action -->
+          <div class="mt-6 p-4 sm:p-5 rounded-2xl bg-emerald-50 border border-emerald-200 flex items-start gap-3.5">
+            <div class="w-8 h-8 rounded-full bg-emerald-600 text-white flex items-center justify-center shrink-0 mt-0.5">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M12 9v2m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+              </svg>
+            </div>
+            <div>
+              <h3 class="text-sm font-bold text-emerald-950">Talk to a Doctor First</h3>
+              <p class="text-xs sm:text-sm text-emerald-900 mt-0.5 leading-relaxed">
+                A CPAP machine supports breathing during sleep as prescribed—it does not diagnose or cure sleep apnea on its own. Always obtain a sleep specialist's diagnosis and prescribed pressure settings before purchasing.
+              </p>
+            </div>
+          </div>
+
+          <!-- 3-Step Buying Process -->
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mt-8">
+            <div class="p-6 rounded-2xl bg-[#F7F8F7] border border-slate-200/70">
+              <span class="w-8 h-8 rounded-full bg-slate-900 text-white text-xs font-bold flex items-center justify-center mb-4">1</span>
+              <h4 class="font-bold text-slate-900 mb-1">Confirm Prescription &amp; Mask</h4>
+              <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                Check your doctor's prescribed pressure range and confirm mask compatibility (masks and tubing are often sold separately unless bundled).
+              </p>
+            </div>
+
+            <div class="p-6 rounded-2xl bg-[#F7F8F7] border border-slate-200/70">
+              <span class="w-8 h-8 rounded-full bg-slate-900 text-white text-xs font-bold flex items-center justify-center mb-4">2</span>
+              <h4 class="font-bold text-slate-900 mb-1">Verify Thai Warranty &amp; Dealer</h4>
+              <p id="sec6-dealers" class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                <!-- Populated dynamically -->
+              </p>
+            </div>
+
+            <div class="p-6 rounded-2xl bg-[#F7F8F7] border border-slate-200/70 flex flex-col justify-between">
+              <div>
+                <span class="w-8 h-8 rounded-full bg-slate-900 text-white text-xs font-bold flex items-center justify-center mb-4">3</span>
+                <h4 class="font-bold text-slate-900 mb-1">Request Today's Quote</h4>
+                <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                  Listed by Thai dealers as of <span class="font-semibold text-slate-800">12 Dec 2026</span>; prices and bundles may change.
+                </p>
+              <div class="space-y-3.5 pt-2 text-sm">
+                <!-- Company Name & Address -->
+                <div class="flex items-start gap-3.5 p-4 rounded-2xl bg-[#F7F8F7] border border-slate-200/60">
+                  <div class="w-10 h-10 rounded-xl bg-slate-900 text-white flex items-center justify-center font-bold shrink-0 mt-0.5">HQ</div>
+                  <div>
+                    <p class="text-xs text-slate-400">Company Address</p>
+                    <p class="font-bold text-slate-900">Admit Co., Ltd. (บริษัท Admit จำกัด)</p>
+                    <p class="text-slate-700 mt-0.5 leading-relaxed">
+                      Lat Phrao Soi 101, Khlong Chan, Bang Kapi, Bangkok 10240<br />
+                      <span class="text-xs text-slate-500">ถนนลาดพร้าวซอย 101 แขวงคลองจั่น เขตบางกะปิ กรุงเทพฯ 10240</span>
+                    </p>
+                  </div>
+                </div>
+
+                <!-- Operating Hours -->
+                <div class="flex items-center gap-3.5 p-3.5 rounded-2xl bg-[#F7F8F7] border border-slate-200/60">
+                  <div class="w-10 h-10 rounded-xl bg-amber-100 text-amber-800 flex items-center justify-center font-bold shrink-0">HR</div>
+                  <div>
+                    <p class="text-xs text-slate-400">Operating Hours</p>
+                    <p class="font-semibold text-slate-900">Mon – Fri: 09:00 – 18:00 (จันทร์ – ศุกร์ 9:00–18:00)</p>
+                  </div>
+                </div>
+
+                <!-- Phone Numbers -->
+                <div class="flex items-center gap-3.5 p-3.5 rounded-2xl bg-[#F7F8F7] border border-slate-200/60">
+                  <div class="w-10 h-10 rounded-xl bg-sky-100 text-sky-700 flex items-center justify-center font-bold shrink-0">TEL</div>
+                  <div>
+                    <p class="text-xs text-slate-400">Telephone</p>
+                    <p class="font-semibold text-slate-900">
+                      <a href="tel:020369090" class="hover:text-sky-700 transition-colors">02 036 9090</a>,
+                      <a href="tel:0983303322" class="hover:text-sky-700 transition-colors">098 330 3322</a>
+                    </p>
+                  </div>
+                </div>
+
+                <!-- Email & LINE ID Grid -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                  <div class="flex items-center gap-3 p-3.5 rounded-2xl bg-[#F7F8F7] border border-slate-200/60">
+                    <div class="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center font-bold shrink-0">@</div>
+                    <div class="min-w-0">
+                      <p class="text-xs text-slate-400">Email</p>
+                      <p class="font-semibold text-slate-900 truncate">@Admitstudio</p>
+                    </div>
+                  </div>
+
+                  <div class="flex items-center gap-3 p-3.5 rounded-2xl bg-[#F7F8F7] border border-slate-200/60">
+                    <div class="w-10 h-10 rounded-xl bg-green-100 text-green-700 flex items-center justify-center font-bold shrink-0">LINE</div>
+                    <div class="min-w-0">
+                      <p class="text-xs text-slate-400">Line ID</p>
+                      <p class="font-semibold text-slate-900 truncate">@admitstudio</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right Interactive Inquiry Form (No alert() used; inline confirmation banner) -->
+            <div class="lg:col-span-7 bg-[#F7F8F7] rounded-3xl p-6 sm:p-8 border border-slate-200/70">
+              <form id="contact-form" class="space-y-4">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div>
+                    <label for="input-name" class="block text-xs font-semibold text-slate-700 mb-1.5">Your Name</label>
+                    <input type="text" id="input-name" required placeholder="e.g., Somchai K."
+                      class="w-full px-4 py-3 rounded-xl bg-white border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-sky-500" />
+                  </div>
+                  <div>
+                    <label for="input-contact" class="block text-xs font-semibold text-slate-700 mb-1.5">Email or LINE ID</label>
+                    <input type="text" id="input-contact" required placeholder="e.g., name@email.com or @lineid"
+                      class="w-full px-4 py-3 rounded-xl bg-white border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-sky-500" />
+                  </div>
+                </div>
+
+                <div>
+                  <label for="input-model" class="block text-xs font-semibold text-slate-700 mb-1.5">Model of Interest</label>
+                  <select id="input-model"
+                    class="w-full px-4 py-3 rounded-xl bg-white border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-sky-500">
+                    <option value="AirSense 11 AutoSet APAC TRI C" selected>1. AirSense 11 AutoSet APAC TRI C — 57,900 THB</option>
+                    <option value="AirSense 10 AutoSet APAC TRI C">2. AirSense 10 AutoSet APAC TRI C — 42,900 THB</option>
+                    <option value="AirSense 10 AutoSet for Her APAC TRI C">3. AirSense 10 AutoSet for Her APAC TRI C — 46,900 THB</option>
+                  </select>
+                </div>
+
+                <div>
+                  <label for="input-message" class="block text-xs font-semibold text-slate-700 mb-1.5">Question or Prescription Note</label>
+                  <textarea id="input-message" rows="3" required placeholder="Ask about today's dealer quote, Thai warranty terms, or mask compatibility..."
+                    class="w-full px-4 py-3 rounded-xl bg-white border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-sky-500"></textarea>
+                </div>
+
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-2">
+                  <label class="inline-flex items-center gap-2 text-xs text-slate-600 cursor-pointer">
+                    <input type="checkbox" required class="rounded text-sky-600 focus:ring-sky-500" />
+                    <span>I understand I should consult a doctor before using a CPAP device.</span>
+                  </label>
+                  <button type="submit" class="px-7 py-3.5 rounded-full bg-slate-900 text-white text-sm font-medium btn-pill shrink-0">
+                    Send Inquiry
+                  </button>
+                </div>
+
+                <!-- Custom Non-Blocking Feedback Message Box -->
+                <div id="form-feedback" class="hidden p-4 rounded-2xl bg-emerald-100 border border-emerald-300 text-emerald-950 text-xs sm:text-sm">
+                  <!-- Populated on submit -->
+                </div>
+              </form>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- Minimalist Footer -->
+  <footer class="bg-white border-t border-slate-200/80 py-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6 text-xs text-slate-500">
+      <div class="space-y-1">
+        <p class="font-bold text-slate-900 text-sm">admit<span class="text-emerald-500">.</span> — Admit Co., Ltd. (บริษัท Admit จำกัด)</p>
+        <p>Lat Phrao Soi 101, Khlong Chan, Bang Kapi, Bangkok 10240 • Mon–Fri 09:00–18:00 • Tel: 02 036 9090, 098 330 3322 • LINE: @admitstudio</p>
+        <p class="text-slate-400">Educational Student Project (Agentic Software Studio — Week 1 Workshop, 12 December 2026).</p>
+      </div>
+      <div class="max-w-md sm:text-right leading-relaxed">
+        Disclaimer: Information is compiled from public dealer listings as of 12 Dec 2026 and marked <code class="bg-slate-100 px-1 rounded">TODO: verify</code> where specs conflict. Always consult a licensed physician.
+      </div>
+    </div>
+  </footer>
+
+  <!-- Structured Product Data & Interactive Motion Logic -->
+  <script>
+    /**
+     * Structured JSON-style dataset matching user-provided ResMed models, Thai dealer prices,
+     * and custom high-precision product renders matching the 3 uploaded product photos.
+     */
+    const CPAP_DATA = {
+      airsense11: {
+        id: 'airsense11',
+        name: 'AirSense 11 AutoSet APAC TRI C',
+        subtitle: 'Latest-Generation Touchscreen Auto-CPAP',
+        category: 'Latest Generation • 57,900 THB',
+        priceRange: '57,900 THB',
+        priceDetail: '57,900 THB (APAC TRI C package — listed by Thai dealer, 12 Dec 2026)',
+        summary: 'ResMed’s newest bedside Auto-CPAP featuring a sleek two-tone black and white body, full-colour touchscreen interface, integrated HumidAir chamber, and myAir app coaching.',
+        callouts: [
+          'Two-tone charcoal & white chassis with capacitive colour touchscreen (My Options / My Sleep View)',
+          'Includes CPAP, AutoSet, and AutoSet for Her therapy modes in a single unit',
+          'Built-in cellular & Bluetooth connectivity with over-the-air updates and myAir coaching'
+        ],
+        specs: [
+          { label: 'Model Code', value: 'AirSense 11 AutoSet APAC TRI C' },
+          { label: 'Listed Price (Thailand)', value: '57,900 THB (listed 12 Dec 2026, may change)' },
+          { label: 'Therapy Modes', value: 'CPAP, AutoSet, AutoSet for Her' },
+          { label: 'User Interface', value: 'Capacitive Colour Touchscreen + Top Start/Stop Pill' },
+          { label: 'Connectivity', value: 'Built-in Cellular, Bluetooth & myAir App' },
+          { label: 'Thai Warranty', value: '2 to 3 years (verify with dealer at purchase)' }
+        ],
+        pros: [
+          'Modern capacitive touchscreen simplifies nightly menu navigation and sleep view checks.',
+          'Combines standard AutoSet and AutoSet for Her algorithms in one flagship device.',
+          'Supports automatic over-the-air software updates and myAir daily sleep coaching.',
+          'Integrated side-loading HumidAir water tub with clear MAX fill indicator.'
+        ],
+        cons: [
+          'Highest upfront price among the three ResMed models at 57,900 THB.',
+          'Bedside footprint is designed for home nightstand use rather than carry-on travel.',
+          'Cellular telemetry features depend on local network availability.'
+        ],
+        reviewHeadline: 'Flagship Bedside Refinement with Touchscreen & Smart Coaching',
+        reviewBody: 'Independent sleep health reviews such as Sleep Foundation highlight the AirSense 11’s responsive auto-adjusting pressure delivery and intuitive myAir coaching. With the APAC TRI C regional configuration at 57,900 THB, it offers the newest hardware platform and all three ResMed therapy algorithms built in.',
+        reviewSources: 'Sources: ResMed official AirSense 11 documentation, Sleep Foundation review, Thai dealer listing (12 Dec 2026).',
+        persona: 'Patients seeking ResMed’s latest touchscreen interface, built-in AutoSet for Her mode, and effortless app-guided therapy.',
+        dealers: 'Listed at 57,900 THB by official Thai ResMed dealers (12 Dec 2026). Confirm included mask, ClimateLineAir tube, and 2–3 year local warranty.',
+        imageCredit: 'Visual render & photo reference matched to ResMed AirSense 11 AutoSet APAC TRI C (two-tone black/white touchscreen & HumidAir chamber).',
+        svg: `
+          <svg viewBox="0 0 420 240" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect width="420" height="240" fill="#FFFFFF"/>
+            <!-- Subtle Brand & Model Header matching uploaded photo -->
+            <g transform="translate(26, 20)">
+              <path d="M2 8C7 5 13 5 18 8" stroke="#6366F1" stroke-width="2.4" stroke-linecap="round"/>
+              <path d="M2 13C7 10 13 10 18 13" stroke="#8B5CF6" stroke-width="2.4" stroke-linecap="round"/>
+              <path d="M2 18C7 15 13 15 18 18" stroke="#EC4899" stroke-width="2.4" stroke-linecap="round"/>
+              <rect x="2" y="21" width="16" height="3.2" rx="1.6" fill="#EC4899"/>
+              <text x="24" y="21" fill="#0F172A" font-family="Inter, sans-serif" font-size="16" font-weight="800" letter-spacing="-0.03em">Resmed</text>
+            </g>
+            <g transform="translate(220, 48)">
+              <text x="0" y="14" fill="#0F172A" font-family="Inter, sans-serif" font-size="14" font-weight="700">AirSense 11</text>
+              <rect x="84" y="1" width="60" height="17" rx="2" stroke="#64748B" stroke-width="1"/>
+              <text x="90" y="13" fill="#334155" font-family="Inter, sans-serif" font-size="9.5" font-weight="600">AUTOSET</text>
+            </g>
+
+            <!-- Soft Ground Shadow -->
+            <ellipse cx="210" cy="208" rx="165" ry="10" fill="#E2E8F0" fill-opacity="0.7"/>
+
+            <!-- AirSense 11 Two-Tone Body -->
+            <g transform="translate(38, 86)">
+              <!-- Lower Dark Base Rim -->
+              <path d="M28 96H316L304 108H40L28 96Z" fill="#1E293B"/>
+              <!-- Main White Right Body -->
+              <rect x="0" y="12" width="286" height="86" rx="22" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.8"/>
+              <!-- Iconic Sweeping Black Left-Center Bezel -->
+              <path d="M22 12H192C184 52 172 82 146 98H22C9.85 98 0 88.15 0 76V34C0 21.85 9.85 12 22 12Z" fill="#1E2229"/>
+              <!-- Subtle Perforated Texture Dots on Black Bezel -->
+              <circle cx="18" cy="28" r="1" fill="#475569"/><circle cx="28" cy="28" r="1" fill="#475569"/><circle cx="18" cy="40" r="1" fill="#475569"/><circle cx="28" cy="40" r="1" fill="#475569"/>
+              <circle cx="18" cy="52" r="1" fill="#475569"/><circle cx="28" cy="52" r="1" fill="#475569"/><circle cx="18" cy="64" r="1" fill="#475569"/><circle cx="28" cy="64" r="1" fill="#475569"/>
+              <!-- Touchscreen Display -->
+              <rect x="38" y="24" width="104" height="62" rx="8" fill="#0B0F17" stroke="#334155" stroke-width="1.5"/>
+              <text x="45" y="34" fill="#94A3B8" font-family="Inter, sans-serif" font-size="6.5" font-weight="600">Home</text>
+              <!-- Blue 'MY OPTIONS' Tile -->
+              <rect x="45" y="38" width="42" height="28" rx="4" fill="#0284C7"/>
+              <line x1="56" y1="47" x2="76" y2="47" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round"/>
+              <line x1="56" y1="52" x2="76" y2="52" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round"/>
+              <text x="51" y="62" fill="#FFFFFF" font-family="Inter, sans-serif" font-size="4.8" font-weight="700">MY OPTIONS</text>
+              <!-- Purple 'MY SLEEP VIEW' Tile -->
+              <rect x="91" y="38" width="42" height="28" rx="4" fill="#7E22CE"/>
+              <circle cx="112" cy="49" r="4" stroke="#FDE047" stroke-width="1.3"/>
+              <text x="95" y="62" fill="#FFFFFF" font-family="Inter, sans-serif" font-size="4.6" font-weight="700">MY SLEEP VIEW</text>
+              <!-- Bottom '+ MORE' Bar -->
+              <rect x="45" y="70" width="88" height="10" rx="3" fill="#334155"/>
+              <text x="78" y="77" fill="#E2E8F0" font-family="Inter, sans-serif" font-size="5.2" font-weight="700">+ MORE</text>
+
+              <!-- ResMed Wave & Logo on White Side -->
+              <path d="M206 46C214 36 226 36 235 46" stroke="#94A3B8" stroke-width="2" stroke-dasharray="2 2" stroke-linecap="round"/>
+              <text x="204" y="60" fill="#94A3B8" font-family="Inter, sans-serif" font-size="9.5" font-weight="700">ResMed</text>
+
+              <!-- Right Translucent HumidAir Water Chamber -->
+              <path d="M282 12H332C340 12 346 18 346 26V84C346 92 340 98 332 98H282V12Z" fill="#F1F5F9" fill-opacity="0.85" stroke="#CBD5E1" stroke-width="1.8"/>
+              <line x1="312" y1="68" x2="344" y2="68" stroke="#64748B" stroke-width="1.4"/>
+              <text x="316" y="77" fill="#475569" font-family="Inter, sans-serif" font-size="6.5" font-weight="700">MAX</text>
+              <line x1="324" y1="86" x2="338" y2="86" stroke="#94A3B8" stroke-width="1.2"/>
+            </g>
+          </svg>
+        `
+      },
+
+      airsense10: {
+        id: 'airsense10',
+        name: 'AirSense 10 AutoSet APAC TRI C',
+        subtitle: 'Classic Bedside Auto-CPAP with Rotary Dial',
+        category: 'Proven Classic • 42,900 THB',
+        priceRange: '42,900 THB',
+        priceDetail: '42,900 THB (APAC TRI C package — listed by Thai dealer, 12 Dec 2026)',
+        summary: 'ResMed’s widely trusted charcoal-black AutoSet platform combining tactile push-dial navigation, a crisp colour LCD screen, and an integrated side HumidAir humidifier.',
+        callouts: [
+          'Signature matte & gloss charcoal-black housing with tactile silver rotary control dial',
+          'Dedicated physical Home button and front colour LCD (My Options / Sleep Report)',
+          'Proven AutoSet algorithm with AutoRamp, Expiratory Pressure Relief (EPR) & HumidAir'
+        ],
+        specs: [
+          { label: 'Model Code', value: 'AirSense 10 AutoSet APAC TRI C' },
+          { label: 'Listed Price (Thailand)', value: '42,900 THB (listed 12 Dec 2026, may change)' },
+          { label: 'Therapy Modes', value: 'CPAP, AutoSet (with AutoRamp & EPR)' },
+          { label: 'User Interface', value: 'Front Colour LCD + Rotary Dial + Home Button' },
+          { label: 'Humidification', value: 'Integrated HumidAir Heated Humidifier Tub' },
+          { label: 'Thai Warranty', value: '2 to 3 years (verify with dealer at purchase)' }
+        ],
+        pros: [
+          'Saves 15,000 THB compared to the AirSense 11 while delivering ResMed’s core AutoSet therapy.',
+          'Physical rotary dial and Home button are easy to operate in dark bedrooms.',
+          'Overwhelmingly positive long-term consumer reliability noted across sleep reviews and iFixit.',
+          'Widely supported with spare HumidAir tubs, filters, and masks across Thailand.'
+        ],
+        cons: [
+          'Older generation platform (originally introduced in 2014) without a capacitive touchscreen.',
+          'Does not include the specialized AutoSet for Her algorithm built into the For Her / AS11 models.',
+          'Requires manual dial navigation rather than touch gestures.'
+        ],
+        reviewHeadline: 'Dependable Clinical Workhorse at a Compelling 42,900 THB',
+        reviewBody: 'Both Sleep Foundation and iFixit highlight the AirSense 10 AutoSet for its proven reliability, quiet operation, and straightforward dial interface. At 42,900 THB in the APAC TRI C package, it remains one of the strongest value choices for standard home OSA therapy.',
+        reviewSources: 'Sources: ResMed AirSense 10 documentation, Sleep Foundation & iFixit device pages, Thai dealer listing (12 Dec 2026).',
+        persona: 'Budget-conscious ResMed buyers who want trusted AutoSet therapy and tactile dial controls without paying extra for a touchscreen.',
+        dealers: 'Listed at 42,900 THB by Thai ResMed dealers (12 Dec 2026). Confirm included mask, tubing, and local Thai warranty coverage.',
+        imageCredit: 'Visual render & photo reference matched to ResMed AirSense 10 AutoSet APAC TRI C (charcoal black chassis, blue My Options tile & HumidAir chamber).',
+        svg: `
+          <svg viewBox="0 0 420 240" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect width="420" height="240" fill="#FFFFFF"/>
+            <!-- ResMed Brand Header -->
+            <g transform="translate(26, 20)">
+              <path d="M2 8C7 5 13 5 18 8" stroke="#6366F1" stroke-width="2.4" stroke-linecap="round"/>
+              <path d="M2 13C7 10 13 10 18 13" stroke="#8B5CF6" stroke-width="2.4" stroke-linecap="round"/>
+              <path d="M2 18C7 15 13 15 18 18" stroke="#EC4899" stroke-width="2.4" stroke-linecap="round"/>
+              <rect x="2" y="21" width="16" height="3.2" rx="1.6" fill="#EC4899"/>
+              <text x="24" y="21" fill="#0F172A" font-family="Inter, sans-serif" font-size="16" font-weight="800" letter-spacing="-0.03em">Resmed</text>
+            </g>
+            <g transform="translate(220, 48)">
+              <text x="0" y="14" fill="#0F172A" font-family="Inter, sans-serif" font-size="14" font-weight="700">AirSense 10</text>
+              <rect x="84" y="1" width="60" height="17" rx="2" stroke="#64748B" stroke-width="1"/>
+              <text x="90" y="13" fill="#334155" font-family="Inter, sans-serif" font-size="9.5" font-weight="600">AUTOSET</text>
+            </g>
+
+            <!-- Soft Ground Shadow -->
+            <ellipse cx="210" cy="212" rx="165" ry="10" fill="#CBD5E1" fill-opacity="0.65"/>
+
+            <!-- AirSense 10 Black Chassis -->
+            <g transform="translate(36, 78)">
+              <!-- Main Dark Body -->
+              <rect x="0" y="8" width="286" height="106" rx="12" fill="#18181B" stroke="#27272A" stroke-width="2"/>
+              <!-- Top Textured Speaker/Vent Grille Strip -->
+              <rect x="14" y="12" width="218" height="10" rx="3" fill="#27272A"/>
+              <!-- Left ResMed Wave & Wordmark -->
+              <path d="M36 62C44 50 58 50 67 62" stroke="#E4E4E7" stroke-width="2.2" stroke-dasharray="2 2" stroke-linecap="round"/>
+              <text x="33" y="78" fill="#F4F4F5" font-family="Inter, sans-serif" font-size="10.5" font-weight="700">ResMed</text>
+
+              <!-- Center LCD Screen Bezel -->
+              <rect x="102" y="26" width="66" height="62" rx="5" fill="#09090B" stroke="#3F3F46" stroke-width="1.5"/>
+              <text x="108" y="34" fill="#A1A1AA" font-family="Inter, sans-serif" font-size="5.5" font-weight="600">Home</text>
+              <!-- Cyan-Blue 'My Options' Tile -->
+              <rect x="108" y="37" width="54" height="22" rx="2" fill="#0EA5E9"/>
+              <rect x="126" y="41" width="12" height="9" rx="1" stroke="#FFFFFF" stroke-width="1.2"/>
+              <text x="120" y="56" fill="#FFFFFF" font-family="Inter, sans-serif" font-size="5.2" font-weight="700">My Options</text>
+              <!-- Dark Grey 'Sleep Report' Tile -->
+              <rect x="108" y="61" width="54" height="22" rx="2" fill="#52525B"/>
+              <path d="M133 66C131 68 131 71 133 73C135 74 137 74 138 73" stroke="#E4E4E7" stroke-width="1.3" stroke-linecap="round"/>
+              <text x="119" y="80" fill="#F4F4F5" font-family="Inter, sans-serif" font-size="5.2" font-weight="600">Sleep Report</text>
+
+              <!-- Physical Home Button below Screen -->
+              <rect x="102" y="92" width="66" height="14" rx="3" fill="#27272A" stroke="#3F3F46" stroke-width="1"/>
+              <path d="M132 100L135 97L138 100V103H132V100Z" stroke="#E4E4E7" stroke-width="1.2"/>
+
+              <!-- Metallic Rotary Control Dial -->
+              <circle cx="202" cy="60" r="21" fill="#27272A" stroke="#E4E4E7" stroke-width="2.5"/>
+              <circle cx="202" cy="60" r="14" fill="#D4D4D8" stroke="#71717A" stroke-width="1.5"/>
+              <circle cx="202" cy="60" r="4" fill="#A1A1AA"/>
+
+              <!-- Bottom-Right Model Badge -->
+              <text x="242" y="96" fill="#D4D4D8" font-family="Inter, sans-serif" font-size="7.5" font-weight="700">AirSense 10</text>
+              <rect x="248" y="99" width="28" height="8" rx="1" stroke="#71717A" stroke-width="0.8"/>
+              <text x="251" y="105" fill="#A1A1AA" font-family="Inter, sans-serif" font-size="4.8" font-weight="600">AUTOSET</text>
+
+              <!-- Right Translucent HumidAir Water Tank -->
+              <path d="M286 8H336C343 8 348 13 348 20V102C348 109 343 114 336 114H286V8Z" fill="#F1F5F9" fill-opacity="0.88" stroke="#CBD5E1" stroke-width="1.8"/>
+              <line x1="316" y1="80" x2="346" y2="80" stroke="#64748B" stroke-width="1.4"/>
+              <text x="328" y="77" fill="#475569" font-family="Inter, sans-serif" font-size="6.5" font-weight="700">MAX</text>
+              <line x1="326" y1="92" x2="340" y2="92" stroke="#94A3B8" stroke-width="1.2"/>
+              <line x1="326" y1="102" x2="340" y2="102" stroke="#94A3B8" stroke-width="1.2"/>
+            </g>
+          </svg>
+        `
+      },
+
+      airsense10fh: {
+        id: 'airsense10fh',
+        name: 'AirSense 10 AutoSet for Her APAC TRI C',
+        subtitle: 'Specialized Female-Specific AutoSet Algorithm',
+        category: 'For Her Edition • 46,900 THB',
+        priceRange: '46,900 THB',
+        priceDetail: '46,900 THB (APAC TRI C package — listed by Thai dealer, 12 Dec 2026)',
+        summary: 'Finished in pearl white with delicate botanical leaf motifs, this edition pairs the AirSense 10 platform with ResMed’s specialized AutoSet for Her response algorithm.',
+        callouts: [
+          'Specialized AutoSet for Her algorithm tailored to female-specific sleep apnea patterns',
+          'Pearl-white chassis accented with subtle grey botanical leaf graphics & mauve UI highlights',
+          'Includes standard AutoSet and CPAP modes alongside the dedicated For Her mode'
+        ],
+        specs: [
+          { label: 'Model Code', value: 'AirSense 10 AutoSet for Her APAC TRI C' },
+          { label: 'Listed Price (Thailand)', value: '46,900 THB (listed 12 Dec 2026, may change)' },
+          { label: 'Therapy Modes', value: 'AutoSet for Her, AutoSet, CPAP' },
+          { label: 'User Interface', value: 'Front Colour LCD (Mauve Theme) + Rotary Dial' },
+          { label: 'Humidification', value: 'Integrated HumidAir Heated Humidifier Tub' },
+          { label: 'Thai Warranty', value: '2 to 3 years (verify with dealer at purchase)' }
+        ],
+        pros: [
+          'Features ResMed’s clinically studied AutoSet for Her algorithm (more sensitive to flow limitation).',
+          'Includes standard AutoSet and CPAP modes for full prescribing flexibility.',
+          '11,000 THB more affordable than the AirSense 11 while still offering AutoSet for Her.',
+          'Distinctive pearl-white aesthetic with tactile rotary dial and HumidAir tank.'
+        ],
+        cons: [
+          '4,000 THB higher than the standard black AirSense 10 AutoSet (42,900 THB).',
+          'Uses the AirSense 10 rotary dial interface rather than the AirSense 11 touchscreen.',
+          'Consult your sleep physician to confirm if AutoSet for Her mode suits your prescription.'
+        ],
+        reviewHeadline: 'Tailored Therapy Response in a Refined Pearl-White Finish',
+        reviewBody: 'ResMed designed the AutoSet for Her algorithm to respond gently to subtle airway flow limitations often seen in female OSA patients, while still allowing physicians to select standard AutoSet mode. At 46,900 THB, it bridges the gap between the classic AirSense 10 and the flagship AirSense 11.',
+        reviewSources: 'Sources: ResMed AutoSet for Her clinical overview, Thai dealer listing (12 Dec 2026).',
+        persona: 'Patients whose physicians recommend the gentler AutoSet for Her pressure-response profile, or buyers who prefer the pearl-white botanical design.',
+        dealers: 'Listed at 46,900 THB by Thai ResMed dealers (12 Dec 2026). Confirm included mask, tubing, and local Thai warranty coverage.',
+        imageCredit: 'Visual render & photo reference matched to ResMed AirSense 10 AutoSet for Her APAC TRI C (pearl-white botanical motif, mauve My Options tile & HumidAir tank).',
+        svg: `
+          <svg viewBox="0 0 420 240" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect width="420" height="240" fill="#FFFFFF"/>
+            <!-- ResMed Brand Header -->
+            <g transform="translate(26, 20)">
+              <path d="M2 8C7 5 13 5 18 8" stroke="#6366F1" stroke-width="2.4" stroke-linecap="round"/>
+              <path d="M2 13C7 10 13 10 18 13" stroke="#8B5CF6" stroke-width="2.4" stroke-linecap="round"/>
+              <path d="M2 18C7 15 13 15 18 18" stroke="#EC4899" stroke-width="2.4" stroke-linecap="round"/>
+              <rect x="2" y="21" width="16" height="3.2" rx="1.6" fill="#EC4899"/>
+              <text x="24" y="21" fill="#0F172A" font-family="Inter, sans-serif" font-size="16" font-weight="800" letter-spacing="-0.03em">Resmed</text>
+            </g>
+            <g transform="translate(186, 48)">
+              <text x="0" y="14" fill="#0F172A" font-family="Inter, sans-serif" font-size="14" font-weight="700">AirSense 10</text>
+              <rect x="84" y="1" width="96" height="17" rx="2" stroke="#94A3B8" stroke-width="1"/>
+              <text x="89" y="13" fill="#475569" font-family="Inter, sans-serif" font-size="9" font-weight="600">AUTOSET <tspan fill="#A855F7">for Her</tspan></text>
+            </g>
+
+            <!-- Soft Ground Shadow -->
+            <ellipse cx="210" cy="212" rx="165" ry="10" fill="#CBD5E1" fill-opacity="0.65"/>
+
+            <!-- AirSense 10 For Her Pearl-White Chassis -->
+            <g transform="translate(36, 78)">
+              <!-- Main Pearl White Body + Warm Grey Side Trim -->
+              <rect x="0" y="8" width="286" height="106" rx="12" fill="#FAFAF9" stroke="#D6D3D1" stroke-width="2"/>
+              <path d="M236 8H286V114H236V8Z" fill="#D6D3D1"/>
+              <!-- Botanical Leaf Motifs (Matching Uploaded Photo) -->
+              <path d="M12 42C26 36 42 24 52 12" stroke="#9CA3AF" stroke-width="1.3" stroke-linecap="round"/>
+              <circle cx="28" cy="24" r="3.5" fill="#9CA3AF" fill-opacity="0.7"/>
+              <circle cx="18" cy="36" r="3" fill="#9CA3AF" fill-opacity="0.7"/>
+              <path d="M46 112C54 98 62 88 74 82" stroke="#9CA3AF" stroke-width="1.3" stroke-linecap="round"/>
+              <circle cx="58" cy="96" r="3.5" fill="#9CA3AF" fill-opacity="0.7"/>
+              <path d="M196 112C206 98 214 88 226 84" stroke="#9CA3AF" stroke-width="1.3" stroke-linecap="round"/>
+              <circle cx="212" cy="94" r="4" fill="#6B7280" fill-opacity="0.75"/>
+              <circle cx="222" cy="86" r="3" fill="#6B7280" fill-opacity="0.75"/>
+
+              <!-- Left ResMed Wave & Wordmark -->
+              <path d="M36 62C44 50 58 50 67 62" stroke="#9CA3AF" stroke-width="2.2" stroke-dasharray="2 2" stroke-linecap="round"/>
+              <text x="33" y="78" fill="#78716C" font-family="Inter, sans-serif" font-size="10.5" font-weight="700">ResMed</text>
+
+              <!-- Center LCD Screen Bezel -->
+              <rect x="102" y="26" width="66" height="62" rx="5" fill="#1C1917" stroke="#57534E" stroke-width="1.5"/>
+              <text x="108" y="34" fill="#D6D3D1" font-family="Inter, sans-serif" font-size="5.5" font-weight="600">Home</text>
+              <!-- Mauve/Plum 'My Options' Tile -->
+              <rect x="108" y="37" width="54" height="22" rx="2" fill="#B86B9E"/>
+              <rect x="126" y="41" width="12" height="9" rx="1" stroke="#FFFFFF" stroke-width="1.2"/>
+              <text x="120" y="56" fill="#FFFFFF" font-family="Inter, sans-serif" font-size="5.2" font-weight="700">My Options</text>
+              <!-- Neutral Grey 'Sleep Report' Tile -->
+              <rect x="108" y="61" width="54" height="22" rx="2" fill="#57534E"/>
+              <path d="M133 66C131 68 131 71 133 73C135 74 137 74 138 73" stroke="#F5F5F4" stroke-width="1.3" stroke-linecap="round"/>
+              <text x="119" y="80" fill="#F5F5F4" font-family="Inter, sans-serif" font-size="5.2" font-weight="600">Sleep Report</text>
+
+              <!-- White Physical Home Button below Screen -->
+              <rect x="102" y="92" width="66" height="14" rx="3" fill="#F5F5F4" stroke="#D6D3D1" stroke-width="1.2"/>
+              <path d="M132 100L135 97L138 100V103H132V100Z" stroke="#A8A29E" stroke-width="1.2"/>
+
+              <!-- Metallic Rotary Control Dial -->
+              <circle cx="202" cy="60" r="21" fill="#E7E5E4" stroke="#FFFFFF" stroke-width="2.5"/>
+              <circle cx="202" cy="60" r="14" fill="#D6D3D1" stroke="#A8A29E" stroke-width="1.5"/>
+              <circle cx="202" cy="60" r="4" fill="#A8A29E"/>
+
+              <!-- Right Badge -->
+              <text x="242" y="96" fill="#FFFFFF" font-family="Inter, sans-serif" font-size="7.5" font-weight="700">AirSense 10</text>
+              <rect x="243" y="99" width="38" height="8" rx="1" stroke="#F5F5F4" stroke-width="0.8"/>
+              <text x="245" y="105" fill="#FFFFFF" font-family="Inter, sans-serif" font-size="4.2" font-weight="600">AUTOSET FOR HER</text>
+
+              <!-- Right Translucent HumidAir Water Tank -->
+              <path d="M286 8H336C343 8 348 13 348 20V102C348 109 343 114 336 114H286V8Z" fill="#F1F5F9" fill-opacity="0.88" stroke="#CBD5E1" stroke-width="1.8"/>
+              <line x1="316" y1="80" x2="346" y2="80" stroke="#64748B" stroke-width="1.4"/>
+              <text x="328" y="77" fill="#475569" font-family="Inter, sans-serif" font-size="6.5" font-weight="700">MAX</text>
+              <line x1="326" y1="92" x2="340" y2="92" stroke="#94A3B8" stroke-width="1.2"/>
+              <line x1="326" y1="102" x2="340" y2="102" stroke="#94A3B8" stroke-width="1.2"/>
+            </g>
+          </svg>
+        `
+      }
+    };
+
+    let currentModelKey = 'airsense11';
+
+    /**
+     * Renders the exact model illustration matched to the 3 ResMed product photos.
+     */
+    function renderProductMedia(model, containerId) {
+      const target = document.getElementById(containerId);
+      if (!target) return;
+      target.innerHTML = model.svg;
+    }
+
+    /**
+     * Updates all 7 required sections and hero preview when switching between the 3 CPAP models.
+     */
+    function selectModel(key) {
+      const model = CPAP_DATA[key];
+      if (!model) return;
+      currentModelKey = key;
+
+      // 1. Update Switcher Card Active States
+      ['airsense11', 'airsense10', 'airsense10fh'].forEach((k) => {
+        const btn = document.getElementById(`tab-${k}`);
+        const isSelected = k === key;
+        btn.classList.toggle('active', isSelected);
+        btn.setAttribute('aria-selected', isSelected ? 'true' : 'false');
+        if (!isSelected) {
+          btn.classList.add('bg-[#F7F8F7]', 'border-slate-200');
+          btn.classList.remove('border-slate-900');
+        } else {
+          btn.classList.remove('bg-[#F7F8F7]', 'border-slate-200');
+          btn.classList.add('border-slate-900');
+        }
+      });
+
+      // 2. Smooth Transition on Dynamic Container
+      const container = document.getElementById('dynamic-sections');
+      container.classList.add('switching');
+
+      setTimeout(() => {
+        // Update Hero Preview
+        document.getElementById('hero-badge').textContent = model.category;
+        renderProductMedia(model, 'hero-illustration');
+        document.getElementById('hero-model-name').textContent = model.name;
+        document.getElementById('hero-price-pill').textContent = model.priceRange;
+
+        // Section 1: Image
+        document.getElementById('sec1-title').textContent = model.name;
+        document.getElementById('sec1-category').textContent = model.category;
+        renderProductMedia(model, 'sec1-svg-container');
+        const captionEl = document.getElementById('sec1-image-caption');
+        if (captionEl && model.imageCredit) {
+          captionEl.textContent = `*${model.imageCredit}`;
+        }
+        document.getElementById('sec1-summary').textContent = model.summary;
+        document.getElementById('sec1-callouts').innerHTML = model.callouts
+          .map(
+            (item) => `
+            <div class="flex items-start gap-3 p-3 rounded-2xl bg-[#F7F8F7]">
+              <span class="w-5 h-5 rounded-full bg-sky-100 text-sky-700 flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">✓</span>
+              <span class="text-xs sm:text-sm text-slate-700">${item}</span>
+            </div>`
+          )
+          .join('');
+
+        // Section 2: Details
+        document.getElementById('sec2-specs-grid').innerHTML = model.specs
+          .map(
+            (spec) => `
+            <div class="p-5 rounded-2xl bg-[#F7F8F7] border border-slate-200/70">
+              <p class="text-xs font-semibold uppercase tracking-wider text-slate-400">${spec.label}</p>
+              <p class="text-sm sm:text-base font-bold text-slate-900 mt-1.5">${spec.value}</p>
+            </div>`
+          )
+          .join('');
+
+        // Section 3: Pros
+        document.getElementById('sec3-pros-list').innerHTML = model.pros
+          .map(
+            (pro) => `
+            <li class="flex items-start gap-3.5 text-sm sm:text-base text-slate-700">
+              <span class="w-6 h-6 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">+</span>
+              <span>${pro}</span>
+            </li>`
+          )
+          .join('');
+
+        // Section 4: Cons
+        document.getElementById('sec4-cons-list').innerHTML = model.cons
+          .map(
+            (con) => `
+            <li class="flex items-start gap-3.5 text-sm sm:text-base text-slate-700">
+              <span class="w-6 h-6 rounded-full bg-amber-100 text-amber-800 flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">!</span>
+              <span>${con}</span>
+            </li>`
+          )
+          .join('');
+
+        // Section 5: Review
+        document.getElementById('sec5-headline').textContent = model.reviewHeadline;
+        document.getElementById('sec5-body').textContent = model.reviewBody;
+        document.getElementById('sec5-sources').textContent = model.reviewSources;
+        document.getElementById('sec5-persona').textContent = model.persona;
+
+        // Section 6: How to buy
+        document.getElementById('sec6-price').textContent = model.priceRange;
+        document.getElementById('sec6-dealers').textContent = model.dealers;
+
+        // Sync Contact Form Dropdown
+        const selectEl = document.getElementById('input-model');
+        if (selectEl) selectEl.value = model.name;
+
+        container.classList.remove('switching');
+      }, 180);
+    }
+
+    /**
+     * Prefills the Contact section dropdown with the currently inspected CPAP model.
+     */
+    function prefillInquiry() {
+      const model = CPAP_DATA[currentModelKey];
+      const selectEl = document.getElementById('input-model');
+      const msgEl = document.getElementById('input-message');
+      if (model && selectEl) {
+        selectEl.value = model.name;
+      }
+      if (model && msgEl && !msgEl.value.trim()) {
+        msgEl.value = `Hello Admit, I would like to ask for today's Thai dealer quote and warranty details for the ${model.name}.`;
+      }
+    }
+
+    /**
+     * Scroll Progress Tracker (Replicating de1.jpg "scroll down 0%" bottom bar)
+     */
+    function updateScrollProgress() {
+      const scrollTop = window.scrollY;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = docHeight > 0 ? Math.min(100, Math.max(0, Math.round((scrollTop / docHeight) * 100))) : 0;
+
+      const bar = document.getElementById('scroll-progress-bar');
+      const label = document.getElementById('scroll-percent');
+      if (bar) bar.style.width = `${pct}%`;
+      if (label) label.textContent = `${pct}%`;
+    }
+
+    /**
+     * Intersection Observer for Motion Reveal Effects
+     */
+    function initScrollReveal() {
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('visible');
+            }
+          });
+        },
+        { threshold: 0.12 }
+      );
+      document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
+    }
+
+    // Initialize Page on Load
+    window.addEventListener('DOMContentLoaded', () => {
+      // Load default model (ResMed AirSense 11 AutoSet)
+      selectModel('airsense11');
+      initScrollReveal();
+      updateScrollProgress();
+
+      window.addEventListener('scroll', updateScrollProgress, { passive: true });
+
+      // Mobile Menu Toggle
+      const menuBtn = document.getElementById('mobile-menu-btn');
+      const mobileMenu = document.getElementById('mobile-menu');
+      menuBtn.addEventListener('click', () => {
+        mobileMenu.classList.toggle('hidden');
+      });
+      document.querySelectorAll('.mobile-link').forEach((link) => {
+        link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+      });
+
+      // Contact Form Submission (Clean inline confirmation message box, zero alert())
+      const contactForm = document.getElementById('contact-form');
+      const feedbackBox = document.getElementById('form-feedback');
+      contactForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = document.getElementById('input-name').value.trim();
+        const chosenModel = document.getElementById('input-model').value;
+        feedbackBox.innerHTML = `
+          <strong>Thank you, ${name}.</strong> Your inquiry regarding the <strong>${chosenModel}</strong> has been logged for Admit's advisory desk. Reminder: please bring your physician's prescription settings when consulting a dealer.
+        `;
+        feedbackBox.classList.remove('hidden');
+        contactForm.reset();
+        document.getElementById('input-model').value = chosenModel;
+      });
+    });
+  </script>
+</body>
+</html>
